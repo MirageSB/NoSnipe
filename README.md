@@ -31,7 +31,7 @@ Anti Stream-sniper plugin for Rocket League.
 **Rank Covers**
 ![](https://cdn.discordapp.com/attachments/1406501228195876994/1406503067771474101/B33E22EF-E260-4A29-8BEC-1ACB76F9D6D5.png?ex=68a2b38e&is=68a1620e&hm=6f0d7d820e59966b17d8cae7a85db40640b37e71b2267a5338a2c22543b9ed0f&)
 **Anonymizer**
-![](<img width="2560" height="1440" alt="image" src="https://github.com/user-attachments/assets/3b9cd4bb-6703-44fa-90d6-bb84c4a6afce" />)
+![](https://media.discordapp.net/attachments/1406501228195876994/1406503407715356733/B8AEA8E6-E8B4-4AB1-86CE-03AF8A994342.png?ex=68a2b3df&is=68a1625f&hm=5a9859330e89b8dc46facaac0c4c52ccc1f4fca81edb82cdf91fca37a5b25163&=&width=2130&height=1198)
 
 More Soon.
 
@@ -73,7 +73,7 @@ For support, DM miragesteezyboi on Discord or Create an issue.
 ![](https://media.discordapp.net/attachments/1406501228195876994/1406517361455923231/3958DC1D-6673-4A83-8B3C-039E8AEDF9E0.png?ex=68a2c0de&is=68a16f5e&hm=effe0e158f5d1805dc20319af0c6942ee92724e1ad1c9f88517771c452048c73&=&width=884&height=84)
 
 - Enable Anonymizer Overlay 
-![](https://cdn.discordapp.com/attachments/1406501228195876994/1406518291169808404/8A00C67E-AD5A-4775-A5E0-83939879D250.png?ex=68a2c1bc&is=68a1703c&hm=a365a3efecf0118004575605e6513c569b582a164b3a0f13a1c37e76b473143d&)
+![](https://media.discordapp.net/attachments/1406501228195876994/1406503407715356733/B8AEA8E6-E8B4-4AB1-86CE-03AF8A994342.png?ex=68a2b3df&is=68a1625f&hm=5a9859330e89b8dc46facaac0c4c52ccc1f4fca81edb82cdf91fca37a5b25163&=&width=2130&height=1198)
 
 - Done!
 
