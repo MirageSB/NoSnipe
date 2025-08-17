@@ -31,8 +31,7 @@ Anti Stream-sniper plugin for Rocket League.
 **Rank Covers**
 ![](https://cdn.discordapp.com/attachments/1406501228195876994/1406503067771474101/B33E22EF-E260-4A29-8BEC-1ACB76F9D6D5.png?ex=68a2b38e&is=68a1620e&hm=6f0d7d820e59966b17d8cae7a85db40640b37e71b2267a5338a2c22543b9ed0f&)
 **Anonymizer**
-![](<img width="2560" height="1440" alt="image" src="https://github.com/user-attachments/assets/3b9cd4bb-6703-44fa-90d6-bb84c4a6afce" />
-)
+![](<img width="2560" height="1440" alt="image" src="https://github.com/user-attachments/assets/3b9cd4bb-6703-44fa-90d6-bb84c4a6afce" />)
 
 More Soon.
 
