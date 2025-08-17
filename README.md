@@ -79,3 +79,8 @@ For support, DM miragesteezyboi on Discord or Create an issue.
 
 Best of luck! O7
 
+## License
+
+
+ **This plugin is *FREE* and will always be free. If you paid for Nosnipe, Contact your bank.**
+
