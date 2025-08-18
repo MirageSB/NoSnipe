@@ -10,11 +10,11 @@ Anti Stream-sniper plugin for Rocket League.
 
 ## Authors
 
-- [@SoulDaMeep](https://github.com/SoulDaMeep) - Developer
+- [@SoulDaMeep](https://github.com/SoulDaMeep)
 
 - [@mirage](https://github.com/MirageSB) 
 
-- [@BryceXD](https://www.twitch.tv/brycexd) - Commission
+- [@BryceXD](https://www.twitch.tv/brycexd)
 ## Features
 
 - Randomizes names of the entire lobby
