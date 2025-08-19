@@ -23,7 +23,6 @@ Anti Stream-sniper plugin for Rocket League.
 - Covers Ranks and Reward Level on queue screen
 - Instant leave match to avoid post match podium (*Can result in rank shown*)
 - Removes queue and Join sounds
-- Covers server bar
 
 
 ## Screenshots
