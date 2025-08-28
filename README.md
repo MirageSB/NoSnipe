@@ -1,5 +1,5 @@
 
-![Logo](https://cdn.discordapp.com/attachments/1406501228195876994/1406501698716963019/Asset_20.25x.png?ex=68a2b248&is=68a160c8&hm=39f4d785ecbb03e72175f2eaf6634603644c5abc6b3123fa8ec3e90002a536aa&)
+![Logo](https://cdn.discordapp.com/attachments/1406501228195876994/1406501698716963019/Asset_20.25x.png?ex=68b08a08&is=68af3888&hm=fe9be478e8d2362c1080c66819f45a93617223cba7a2e05d13435c24abb75e67&)
 
 
 # NoSnipe
@@ -28,9 +28,10 @@ Anti Stream-sniper plugin for Rocket League.
 ## Screenshots
 
 **Rank Covers**
-![](https://cdn.discordapp.com/attachments/1406501228195876994/1406503067771474101/B33E22EF-E260-4A29-8BEC-1ACB76F9D6D5.png?ex=68a2b38e&is=68a1620e&hm=6f0d7d820e59966b17d8cae7a85db40640b37e71b2267a5338a2c22543b9ed0f&)
+![](https://cdn.discordapp.com/attachments/1406501228195876994/1406503067771474101/B33E22EF-E260-4A29-8BEC-1ACB76F9D6D5.png?ex=68b08b4e&is=68af39ce&hm=010b0b884ee9ee2e9f4b5880a1c479e2424cc3160c0268c9c1ba112063f9301a&)
 **Anonymizer**
-![](https://media.discordapp.net/attachments/1406501228195876994/1406503407715356733/B8AEA8E6-E8B4-4AB1-86CE-03AF8A994342.png?ex=68a2b3df&is=68a1625f&hm=5a9859330e89b8dc46facaac0c4c52ccc1f4fca81edb82cdf91fca37a5b25163&=&width=2130&height=1198)
+
+![](https://cdn.discordapp.com/attachments/1406501228195876994/1406503067771474101/B33E22EF-E260-4A29-8BEC-1ACB76F9D6D5.png?ex=68b08b4e&is=68af39ce&hm=010b0b884ee9ee2e9f4b5880a1c479e2424cc3160c0268c9c1ba112063f9301a&)
 
 More Soon.
 
