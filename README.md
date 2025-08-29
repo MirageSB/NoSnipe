@@ -10,11 +10,12 @@ Anti Stream-sniper plugin for Rocket League.
 
 ## Authors
 
-- [@SoulDaMeep](https://github.com/SoulDaMeep)
+- [@SoulDaMeep](https://github.com/SoulDaMeep) - Plugin Dev
 
-- [@mirage](https://github.com/MirageSB) 
+- [@mirage](https://github.com/MirageSB) - System Setup
 
-- [@BryceXD](https://www.twitch.tv/brycexd)
+- [@BryceXD](https://www.twitch.tv/brycexd) - Commission 
+
 ## Features
 
 - Randomizes names of the entire lobby
@@ -42,7 +43,6 @@ More Soon.
 - Disable Chat entirely, and if possible use an alt account nobody knows about.
 - Disable friend requests entirely. Here's a [tutorial](https://www.youtube.com/watch?v=N3I7NlqyS44).
 - Change your name to Japanese characters. They appear as boxes in game, making it much harder to search on [Tracker](https://rocketleague.tracker.network/). Try [this website](https://generator.lorem-ipsum.info/_japanese) for random Japanese characters.
-- Use [this plugin](https://bakkesplugins.com/plugins/view/316) from Sephy. It hides the queue bar and works wonderfully with NoSnipe.
 
 #### Can I show my rank occasionally?
 
