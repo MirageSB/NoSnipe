@@ -29,10 +29,10 @@ Anti Stream-sniper plugin for Rocket League.
 ## Screenshots
 
 **Rank Covers**
-![](https://pasteboard.co/vuVKvAdyvq9c.png)
+![](https://i.imgur.com/wnWrCJB.png)
 **Anonymizer**
 
-![](https://pasteboard.co/MMU7kC72FZE4.png)
+![](https://i.imgur.com/pvhhvzq.jpeg)
 
 More Soon.
 
@@ -70,10 +70,10 @@ For support, DM miragesteezyboi on Discord or Create an issue.
 - Open Bakkesmod with F2
 
 - Navigate to Plugins Tab then Plugin Manager
-![](https://pasteboard.co/EkX6LSRePlQS.png)
+![](https://i.imgur.com/Spzuyle.png)
 
 - Enable Anonymizer Overlay 
-
+![](https://i.imgur.com/i6yIwhJ.png)
 
 - Done!
 
