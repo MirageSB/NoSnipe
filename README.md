@@ -1,5 +1,5 @@
 
-![Logo](https://cdn.discordapp.com/attachments/1406501228195876994/1406501698716963019/Asset_20.25x.png?ex=68b08a08&is=68af3888&hm=fe9be478e8d2362c1080c66819f45a93617223cba7a2e05d13435c24abb75e67&)
+![Logo](https://pasteboard.co/lld8TnIVBNvF.png)
 
 
 # NoSnipe
@@ -29,10 +29,10 @@ Anti Stream-sniper plugin for Rocket League.
 ## Screenshots
 
 **Rank Covers**
-![](https://cdn.discordapp.com/attachments/1406501228195876994/1406503067771474101/B33E22EF-E260-4A29-8BEC-1ACB76F9D6D5.png?ex=68b08b4e&is=68af39ce&hm=010b0b884ee9ee2e9f4b5880a1c479e2424cc3160c0268c9c1ba112063f9301a&)
+![](https://pasteboard.co/vuVKvAdyvq9c.png)
 **Anonymizer**
 
-![](https://media.discordapp.net/attachments/1406501228195876994/1406503407715356733/B8AEA8E6-E8B4-4AB1-86CE-03AF8A994342.png?ex=68b08b9f&is=68af3a1f&hm=b9afaa0bb7950aa238d85eef7c0f842e4682122f862f72efd95b95672e6a340d&=&width=2130&height=1198)
+![](https://pasteboard.co/MMU7kC72FZE4.png)
 
 More Soon.
 
@@ -70,7 +70,7 @@ For support, DM miragesteezyboi on Discord or Create an issue.
 - Open Bakkesmod with F2
 
 - Navigate to Plugins Tab then Plugin Manager
-![](https://media.discordapp.net/attachments/1406501228195876994/1406517361455923231/3958DC1D-6673-4A83-8B3C-039E8AEDF9E0.png?ex=68a2c0de&is=68a16f5e&hm=effe0e158f5d1805dc20319af0c6942ee92724e1ad1c9f88517771c452048c73&=&width=884&height=84)
+![](https://pasteboard.co/EkX6LSRePlQS.png)
 
 - Enable Anonymizer Overlay 
 
