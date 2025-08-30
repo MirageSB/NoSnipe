@@ -70,10 +70,10 @@ For support, DM miragesteezyboi on Discord or Create an issue.
 - Open Bakkesmod with F2
 
 - Navigate to Plugins Tab then Plugin Manager
-![](https://i.imgur.com/Spzuyle.png)
+- ![](https://i.imgur.com/Spzuyle.png)
 
 - Enable Anonymizer Overlay 
-![](https://i.imgur.com/i6yIwhJ.png)
+- ![](https://i.imgur.com/i6yIwhJ.png)
 
 - Done!
 
