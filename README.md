@@ -1,5 +1,5 @@
 
-![Logo](https://pasteboard.co/lld8TnIVBNvF.png)
+![Logo](https://i.imgur.com/sg3QFkE.png)
 
 
 # NoSnipe
