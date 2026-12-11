@@ -43,39 +43,60 @@ local GS_RGBA, GS_ZS_NONE, GS_BLEND_ZERO, GS_BLEND_ONE = 3, 0, 0, 1
 local REF_W, REF_H = 2560, 1440
 
 local NAVY = { 0, 15, 29 }
+-- Points on each screen's own lettering: { x, y, bx, by } says the pixel at x,y
+-- (text) is much brighter than the one at bx,by (background).
 local SIG = {
     panel = { {1128,410,1128,403}, {1137,411,1137,404}, {1260,411,1260,404}, {1131,412,1131,405}, {1235,412,1235,405}, {1387,412,1387,405}, {1273,413,1273,406}, {1322,414,1322,407}, {1340,415,1340,408}, {1396,416,1396,409}, {1142,418,1142,425}, {1199,419,1206,419}, {1272,420,1272,427}, {1358,421,1351,421}, {1219,423,1212,423}, {1358,424,1365,424}, {1200,426,1193,426}, {1251,427,1244,427}, {1238,428,1238,435}, {1157,429,1157,436}, {1321,429,1314,429}, {1289,430,1289,423}, {1223,431,1223,424}, {1221,432,1221,439}, {1155,433,1148,433}, {1186,434,1186,441}, {1188,435,1188,442}, {1154,436,1147,436}, {1141,437,1134,437}, {1283,438,1276,438}, {1371,439,1364,439}, {1152,441,1145,441}, {1234,442,1227,442}, {1305,443,1298,443}, {1356,444,1356,451}, {1136,446,1136,439}, {1333,446,1333,453}, {1170,447,1170,440}, {1377,447,1377,440}, {1172,448,1172,441} },
+    wait = { {1155,859,1155,852}, {1159,877,1159,884}, {1166,865,1166,858}, {1168,876,1168,883}, {1184,872,1177,872}, {1185,869,1178,869}, {1193,868,1193,861}, {1199,872,1192,872}, {1207,874,1207,881}, {1209,861,1209,854}, {1216,873,1223,873}, {1217,866,1224,866}, {1226,878,1226,871}, {1234,872,1227,872}, {1235,867,1228,867}, {1238,878,1238,871}, {1242,868,1242,861}, {1261,859,1261,852}, {1265,877,1265,884}, {1279,871,1272,871}, {1280,865,1273,865}, {1284,858,1284,851}, {1287,879,1287,872}, {1292,858,1292,851}, {1295,859,1295,852}, {1296,861,1296,854}, {1302,877,1302,884}, {1304,860,1304,853}, {1313,878,1313,871}, {1317,868,1310,868}, {1333,862,1333,855}, {1337,877,1337,884}, {1343,866,1350,866}, {1345,874,1345,881}, {1362,873,1362,866}, {1368,872,1368,879}, {1371,861,1371,854}, {1374,871,1374,860}, {1384,863,1377,863}, {1391,858,1391,851} },
     ranks = { {2122,146,2122,139}, {2155,146,2155,139}, {2011,147,2011,140}, {2084,147,2084,140}, {2103,147,2103,140}, {2162,147,2162,140}, {2251,147,2251,140}, {2081,148,2081,141}, {2222,148,2222,141}, {2120,149,2120,142}, {2224,149,2224,142}, {2120,150,2120,143}, {2005,151,2005,144}, {2187,151,2187,144}, {2100,152,2093,152}, {2237,152,2237,141}, {2164,153,2157,153}, {2051,154,2058,154}, {2213,154,2206,154}, {2112,155,2105,155}, {2005,156,1998,156}, {2023,157,2030,157}, {2023,158,2030,158}, {2108,158,2108,151}, {2222,158,2229,158}, {2108,159,2108,152}, {2236,159,2229,159}, {2109,160,2109,153}, {2245,160,2252,160}, {2187,161,2180,161}, {2082,162,2075,162}, {2245,162,2252,162}, {2172,163,2172,170}, {2081,164,2081,171}, {2237,164,2237,171}, {2172,165,2172,172}, {2081,166,2081,173}, {2024,167,2024,174}, {2056,167,2056,174}, {2092,167,2092,160} },
-    friends = { {2487,1348,2487,1341}, {2491,1349,2491,1342}, {2489,1350,2489,1343}, {2506,1350,2506,1343}, {2493,1351,2493,1344}, {2485,1352,2485,1345}, {2495,1352,2495,1345}, {2487,1353,2480,1353}, {2504,1353,2504,1346}, {2488,1354,2488,1343}, {2504,1354,2511,1354}, {2488,1355,2488,1344}, {2504,1355,2511,1355}, {2488,1356,2488,1345}, {2504,1356,2511,1356}, {2493,1357,2500,1357}, {2484,1358,2477,1358}, {2504,1358,2511,1358}, {2492,1359,2499,1359}, {2491,1360,2498,1360}, {2486,1361,2486,1368}, {2485,1362,2478,1362}, {2485,1363,2478,1363}, {2486,1364,2479,1364}, {2510,1364,2510,1357}, {2512,1365,2512,1358}, {2514,1367,2514,1360}, {2479,1369,2479,1362}, {2479,1370,2479,1363}, {2502,1370,2509,1370}, {2482,1371,2482,1364}, {2502,1371,2502,1378}, {2480,1372,2480,1365}, {2494,1372,2494,1379}, {2504,1372,2504,1379}, {2481,1373,2481,1380}, {2491,1373,2491,1380}, {2501,1373,2501,1380}, {2478,1374,2478,1381}, {2488,1374,2488,1381} },
-    score = { {1153,430,1153,441}, {1731,430,1731,437}, {1193,431,1193,424}, {1343,431,1343,424}, {1473,431,1473,424}, {1732,431,1732,438}, {1813,431,1813,424}, {1455,432,1455,425}, {1201,433,1201,426}, {1475,433,1475,426}, {1188,434,1188,427}, {1809,434,1809,427}, {1460,435,1460,428}, {1183,436,1183,429}, {1590,436,1590,447}, {1151,437,1144,437}, {1328,437,1335,437}, {1568,437,1568,448}, {1618,437,1625,437}, {1754,437,1747,437}, {1193,438,1193,445}, {1488,438,1481,438}, {1726,438,1726,445}, {1296,439,1296,446}, {1583,439,1583,450}, {1310,440,1310,447}, {1577,440,1577,447}, {1831,440,1831,433}, {1319,441,1319,448}, {1564,441,1564,448}, {1593,441,1593,448}, {1174,442,1174,449}, {1475,442,1475,449}, {1619,442,1619,449}, {1328,443,1328,450}, {1714,443,1714,450}, {1177,444,1177,437}, {1314,444,1314,451}, {1435,444,1435,451}, {1566,444,1566,451} },
-    chat = { {2491,1343,2491,1336}, {2499,1344,2499,1337}, {2481,1355,2474,1355}, {2505,1355,2498,1355}, {2481,1356,2474,1356}, {2504,1356,2497,1356}, {2478,1357,2471,1357}, {2484,1357,2484,1350}, {2507,1357,2514,1357}, {2480,1358,2473,1358}, {2503,1358,2503,1351}, {2509,1358,2516,1358}, {2480,1359,2473,1359}, {2503,1359,2503,1352}, {2509,1359,2516,1359}, {2480,1360,2473,1360}, {2503,1360,2496,1360}, {2509,1360,2516,1360}, {2480,1361,2473,1361}, {2503,1361,2496,1361}, {2509,1361,2516,1361}, {2480,1362,2473,1362}, {2503,1362,2496,1362}, {2509,1362,2516,1362}, {2480,1363,2473,1363}, {2503,1363,2496,1363}, {2509,1363,2516,1363}, {2480,1364,2480,1371}, {2503,1364,2496,1364}, {2509,1364,2509,1371}, {2481,1365,2481,1372}, {2504,1365,2497,1365}, {2510,1365,2510,1372}, {2483,1366,2483,1373}, {2505,1366,2498,1366}, {2480,1367,2480,1374}, {2503,1367,2496,1367}, {2480,1368,2480,1375}, {2504,1368,2497,1368}, {2506,1371,2506,1378} },
-    dim = { {2487,1348,2487,1341}, {2491,1349,2491,1342}, {2490,1350,2490,1343}, {2485,1351,2485,1344}, {2503,1351,2503,1344}, {2490,1352,2490,1345}, {2483,1353,2483,1346}, {2494,1353,2494,1346}, {2485,1354,2478,1354}, {2496,1354,2496,1347}, {2487,1355,2480,1355}, {2504,1355,2511,1355}, {2490,1356,2490,1345}, {2507,1356,2500,1356}, {2493,1357,2500,1357}, {2485,1358,2478,1358}, {2504,1358,2511,1358}, {2490,1359,2490,1370}, {2487,1360,2480,1360}, {2485,1361,2485,1368}, {2505,1361,2505,1368}, {2506,1362,2499,1362}, {2507,1363,2514,1363}, {2509,1364,2509,1371}, {2489,1366,2496,1366}, {2514,1367,2514,1360}, {2480,1369,2480,1362}, {2481,1370,2481,1363}, {2476,1371,2476,1364}, {2497,1371,2497,1364}, {2476,1372,2476,1365}, {2487,1372,2487,1379}, {2502,1372,2502,1365}, {2479,1373,2479,1380}, {2490,1373,2490,1380}, {2501,1373,2501,1366}, {2479,1374,2479,1381}, {2490,1374,2490,1381}, {2501,1374,2501,1381}, {2484,1375,2484,1382} },
+    notice = { {701,1081,701,1074}, {740,1091,740,1098}, {774,1092,774,1099}, {806,1090,799,1090}, {829,1095,829,1102}, {873,1090,873,1101}, {897,1078,897,1071}, {918,1097,918,1104}, {949,1079,949,1072}, {984,1081,984,1074}, {1017,1093,1017,1100}, {1046,1089,1046,1078}, {1068,1093,1068,1100}, {1095,1081,1095,1074}, {1112,1093,1112,1100}, {1152,1091,1145,1091}, {1173,1093,1173,1100}, {1204,1078,1204,1071}, {1232,1093,1232,1100}, {1253,1089,1246,1089}, {1276,1097,1276,1090}, {1301,1089,1308,1089}, {1337,1078,1337,1071}, {1364,1078,1364,1071}, {1384,1092,1377,1092}, {1415,1089,1415,1100}, {1432,1079,1432,1072}, {1460,1078,1460,1071}, {1476,1095,1476,1102}, {1512,1083,1512,1076}, {1530,1089,1537,1089}, {1549,1092,1556,1092}, {1578,1079,1578,1072}, {1599,1096,1599,1103}, {1640,1091,1633,1091}, {1661,1086,1668,1086}, {1686,1094,1686,1101}, {1707,1093,1707,1100}, {1758,1084,1751,1084}, {1806,1089,1799,1089} },
+    loading = { {2153,1308,2153,1301}, {2154,1314,2147,1314}, {2155,1320,2148,1320}, {2162,1338,2162,1331}, {2180,1314,2173,1314}, {2181,1326,2174,1326}, {2182,1335,2175,1335}, {2189,1339,2189,1332}, {2197,1309,2197,1302}, {2203,1318,2196,1318}, {2204,1326,2197,1326}, {2213,1339,2213,1346}, {2219,1330,2219,1337}, {2224,1312,2224,1305}, {2229,1310,2229,1303}, {2233,1320,2226,1320}, {2238,1334,2231,1334}, {2248,1334,2255,1334}, {2249,1340,2249,1347}, {2252,1308,2252,1301}, {2259,1340,2259,1333}, {2267,1339,2267,1332}, {2271,1329,2264,1329}, {2273,1313,2273,1306}, {2283,1323,2276,1323}, {2284,1330,2277,1330}, {2285,1336,2285,1343}, {2296,1324,2289,1324}, {2297,1337,2297,1344}, {2299,1311,2299,1304}, {2302,1314,2302,1307}, {2310,1322,2310,1329}, {2319,1310,2319,1303}, {2321,1312,2321,1305}, {2332,1331,2339,1331}, {2334,1310,2334,1303}, {2337,1309,2337,1302}, {2345,1308,2345,1301}, {2350,1327,2350,1320}, {2353,1334,2346,1334} },
+    friends = { {2083,285,2083,278}, {2089,291,2089,298}, {2106,291,2099,291}, {2135,286,2128,286}, {2136,301,2129,301}, {2138,268,2131,268}, {2139,283,2132,283}, {2146,264,2146,257}, {2152,282,2159,282}, {2154,303,2154,296}, {2157,264,2157,257}, {2160,304,2160,297}, {2164,308,2164,297}, {2169,266,2169,255}, {2172,280,2165,280}, {2175,306,2175,295}, {2181,264,2181,257}, {2184,277,2177,277}, {2189,290,2182,290}, {2196,286,2203,286}, {2197,302,2204,302}, {2199,269,2206,269}, {2200,285,2207,285}, {2228,294,2228,301}, {2232,296,2232,303}, {2236,281,2243,281}, {2241,296,2241,289}, {2250,288,2243,288}, {2304,289,2304,282}, {2312,281,2312,288}, {2324,278,2324,271}, {2370,284,2363,284}, {2373,294,2373,305}, {2378,295,2378,306}, {2383,286,2390,286}, {2386,293,2386,300}, {2433,291,2426,291}, {2440,293,2440,286}, {2447,302,2447,295}, {2455,274,2455,267} },
+    winner = { {143,1278,143,1271}, {143,1286,136,1286}, {143,1294,136,1294}, {146,1278,146,1271}, {150,1278,150,1271}, {159,1282,152,1282}, {160,1281,153,1281}, {163,1289,163,1282}, {167,1289,167,1282}, {169,1291,176,1291}, {172,1281,165,1281}, {180,1282,187,1282}, {180,1297,180,1304}, {184,1278,184,1285}, {186,1298,186,1291}, {189,1298,189,1291}, {199,1280,199,1273}, {199,1291,192,1291}, {200,1278,200,1271}, {202,1298,202,1291}, {205,1288,205,1281}, {208,1278,208,1271}, {211,1298,211,1291}, {225,1285,218,1285}, {225,1293,218,1293}, {226,1281,226,1274}, {226,1289,219,1289}, {226,1297,219,1297}, {230,1278,230,1285}, {234,1278,234,1285}, {238,1281,238,1274}, {244,1289,251,1289}, {244,1297,237,1297}, {250,1298,250,1291}, {261,1295,261,1302}, {266,1291,266,1298}, {269,1279,269,1272}, {273,1289,280,1289}, {282,1278,282,1271}, {289,1290,289,1283} },
+    endmenu = { {69,1074,69,1067}, {69,1084,62,1084}, {70,1091,70,1098}, {75,1082,75,1089}, {91,1083,91,1076}, {105,1076,105,1069}, {105,1086,98,1086}, {115,1073,115,1066}, {124,1073,124,1066}, {142,1075,142,1068}, {142,1085,135,1085}, {147,1073,147,1066}, {154,1083,147,1083}, {158,1073,158,1066}, {182,1074,182,1067}, {182,1084,175,1084}, {183,1078,183,1071}, {198,1077,198,1070}, {199,1081,192,1081}, {199,1091,199,1098}, {217,1084,217,1091}, {226,1080,219,1080}, {226,1090,226,1097}, {234,1082,234,1071}, {235,1075,235,1068}, {247,1078,247,1071}, {247,1088,247,1095}, {263,1077,263,1070}, {278,1078,278,1071}, {279,1082,272,1082}, {287,1073,287,1066}, {287,1083,287,1094}, {288,1082,288,1071}, {295,1073,295,1066}, {304,1082,304,1071}, {305,1075,305,1068}, {317,1078,317,1071}, {317,1088,317,1095}, {324,1080,331,1080}, {331,1092,331,1085} },
 }
 
--- Areas read from the game picture: x0, y0, x1, y1
-local CROPS = {
-    bar = { 390, 0, 1920, 56 },
-    panel = { 1100, 390, 1415, 470 },
-    ranks = { 1980, 125, 2275, 190 },
-    menu = { 2445, 1320, 2540, 1405 },
-    score = { 1025, 320, 1875, 560 },
-}
-
--- Areas covered on stream: x, y, width, height
+-- The playlist and search screens are covered whole, so viewers cannot tell browsing
+-- from searching: a cover that appeared on "Find Match" would give the queue away.
+local FULL = { { 0, 0, 2560, 1440 } }
 local MASKS = {
-    server = { { 0, 18, 450, 40 } },
-    bar = { { 0, 0, 2560, 60 } },
-    panel = { { 0, 360, 2560, 560 } },
-    ranks = { { 150, 185, 1270, 165 }, { 185, 345, 2170, 660 } },
-    banner = { { 0, 1250, 610, 190 } },
-    score = { { 370, 290, 1570, 870 } },
+    server = { { 0, 18, 450, 40 } },          -- always on
+    bar = { { 0, 0, 2560, 120 } },            -- queue bar and the glow under its icon
+    ranks = FULL,                             -- casual and competitive playlists
+    panel = FULL,                             -- the big "Searching" panel
+    wait = FULL,                              -- the same panel once it says "Joining"
+    notice = FULL,                            -- "Search in progress" message
+    loading = FULL,                           -- map and mode
+    friends = { { 1990, 100, 540, 1160 } },
+    winner = FULL,                            -- name cards of everyone in the lobby
+    endmenu = FULL,                           -- real names and the next match countdown
 }
 
-local cfg = { video = "Game Capture", audio = "Game Capture", offset = 200, tail = 4 }
+-- Only a found match mutes the game: "Joining" on the search panel or in the top bar.
+-- Searching sounds like any other time, so silence never says that a queue is running.
+local MUTE = { "wait", "joining" }
+
+-- The part of the picture each check has to read.
+local CROPS = { bar = { 390, 0, 1920, 80 } }
+for name, points in pairs(SIG) do
+    local x0, y0, x1, y1 = REF_W, REF_H, 0, 0
+    for _, p in ipairs(points) do
+        x0, y0 = math.min(x0, p[1], p[3]), math.min(y0, p[2], p[4])
+        x1, y1 = math.max(x1, p[1] + 1, p[3] + 1), math.max(y1, p[2] + 1, p[4] + 1)
+    end
+    CROPS[name] = { x0, y0, x1, y1 }
+end
+
+local cfg = { video = "Game Capture", audio = "Game Capture", offset = 200, tail = 4, outside = true }
+CROPS.friends[3] = CROPS.friends[3] + 300
+CROPS.match = { 1040, 0, 1520, 120 }
 local targets, last_frame = {}, -1
 local seen = {}          -- mask name -> frames left to keep it up
 local HOLD_FRAMES = 12
+-- friends closes fast, so its cover should too; match rides out flashes and replays
+local HOLD = { friends = 4, match = 60 }
 local queue_now, queue_seen_at = false, 0
+local queue_frames = 0
 local muted_by_us, was_muted = false, false
 local offset_source, offset_before = nil, 0
 local color_logged = false
@@ -121,51 +142,86 @@ local function lum(rgb, x, y)
 end
 
 -- True when enough "text pixel is brighter than the pixel beside it" pairs agree.
-local function matches(rgb, points, dx, dy, diff, ratio, floor)
-    local total, ok, misses = #points, 0, 0
-    local allowed = math.floor(total * 0.2)
-    for i = 1, total do
-        local p = points[i]
-        local b = lum(rgb, p[1] + dx, p[2] + dy)
-        local d = lum(rgb, p[3] + dx, p[4] + dy)
-        if b - d > diff and b > d * ratio and b > floor then
-            ok = ok + 1
-        else
+local function matches(rgb, points, dx, allow)
+    dx = dx or 0
+    local allowed, misses = math.floor(#points * (allow or 0.2)), 0
+    for _, p in ipairs(points) do
+        local b = lum(rgb, p[1] + dx, p[2])
+        local d = lum(rgb, p[3] + dx, p[4])
+        if not (b - d > 25 and b > d * 1.45 and b > 55) then
             misses = misses + 1
             if misses > allowed then return false end
         end
     end
-    return ok >= total - allowed
+    return true
 end
 
--- The top queue bar is a flat navy strip ("Searching", "Joining").
+-- The friends panel slides in from the right and can be read on the way, so it is
+-- looked for anywhere along that path, and a little more loosely.
+local SLIDE = 300
+local function sliding_in(rgb)
+    for dx = 0, SLIDE, 2 do
+        if matches(rgb, SIG.friends, dx, 0.3) then return true end
+    end
+    return false
+end
+
+-- The top queue bar is a flat navy strip with a lighter line under it.
 -- Capture cards often get the colour range wrong, so the washed out and darkened
--- versions of the navy count too. They are matched tightly: a dimmed pause screen
--- is close to the washed out one.
+-- versions of the navy count too. A fade to black has no line and is navy-ish
+-- below the strip as well, which is how it is told apart from the bar.
+local BAR_X = { 400, 600, 800, 1000, 1600, 1750, 1900 }
 local function is_bar(rgb)
-    for _, shade in ipairs({ { NAVY, 16 }, { { 16, 29, 41 }, 4 }, { { 0, 0, 15 }, 8 } }) do
-        local want, slack, hits = shade[1], shade[2], 0
-        for _, x in ipairs({ 400, 600, 800, 1000, 1600, 1750, 1900 }) do
-            for _, y in ipairs({ 6, 42 }) do
-                local r, g, b = rgb(x, y)
-                if math.abs(r - want[1]) < slack and math.abs(g - want[2]) < slack
-                    and math.abs(b - want[3]) < slack then
-                    hits = hits + 1
-                end
+    for _, shade in ipairs({ { NAVY, 10 }, { { 16, 29, 41 }, 4 }, { { 0, 0, 15 }, 8 } }) do
+        local want, slack = shade[1], shade[2]
+        local function near(x, y)
+            local r, g, b = rgb(x, y)
+            return math.abs(r - want[1]) < slack and math.abs(g - want[2]) < slack
+                and math.abs(b - want[3]) < slack
+        end
+        local flat, line, below = 0, 0, 0
+        for _, x in ipairs(BAR_X) do
+            if near(x, 6) then flat = flat + 1 end
+            if near(x, 42) then flat = flat + 1 end
+            if near(x, 70) then below = below + 1 end
+            local _, _, strip = rgb(x, 42)
+            for y = 46, 52 do
+                local _, _, b = rgb(x, y)
+                if b - strip >= 8 then line = line + 1 break end
             end
         end
-        if hits >= 12 then return true end
+        if flat >= 12 and (line >= 5 or below <= 3) then return true end
     end
     return false
 end
 
-local function is_score(rgb)
-    for _, dx in ipairs({ 0, -101 }) do        -- the board sits in one of two places
-        for dy = -90, 90 do                    -- and moves up or down with team size
-            if matches(rgb, SIG.score, dx, dy, 18, 1.18, 90) then return true end
+-- In a match the orange and blue score boxes sit either side of the clock.
+local function is_match(rgb)
+    local hits = 0
+    for _, y in ipairs({ 25, 100 }) do
+        for _, x in ipairs({ 1052, 1140 }) do
+            local r, g, b = rgb(x, y)
+            if r > 140 and r - b > 60 and r > g then hits = hits + 1 end
+        end
+        for _, x in ipairs({ 1418, 1500 }) do
+            local r, g, b = rgb(x, y)
+            if b > 140 and b - r > 60 and b > g then hits = hits + 1 end
         end
     end
-    return false
+    return hits >= 7
+end
+
+-- The bars beside the top bar's wording are blue while searching and amber while joining.
+local function is_joining(rgb)
+    local amber, total = 0, 0
+    for y = 24, 40, 3 do
+        for x = 1318, 1362, 3 do
+            local r, g, b = rgb(x, y)
+            total = total + 1
+            if r > 180 and g > 110 and b < 110 and r - b > 110 then amber = amber + 1 end
+        end
+    end
+    return amber >= total * 0.3
 end
 
 local function analyse()
@@ -174,28 +230,28 @@ local function analyse()
     local w, h = lib.obs_source_get_width(source), lib.obs_source_get_height(source)
     if w > 0 and h > 0 then
         local sx, sy = w / REF_W, h / REF_H
-        local found = {
-            bar = read_crop(source, "bar", sx, sy, is_bar),
-            panel = read_crop(source, "panel", sx, sy, function(rgb)
-                return matches(rgb, SIG.panel, 0, 0, 25, 1.45, 55) end),
-            ranks = read_crop(source, "ranks", sx, sy, function(rgb)
-                return matches(rgb, SIG.ranks, 0, 0, 25, 1.45, 55) end),
-            banner = read_crop(source, "menu", sx, sy, function(rgb)
-                return matches(rgb, SIG.friends, 0, 0, 25, 1.45, 55)
-                    or matches(rgb, SIG.dim, 0, 0, 6, 1.3, 14)
-                    or matches(rgb, SIG.chat, 0, 0, 25, 1.45, 55) end),
-            score = read_crop(source, "score", sx, sy, is_score),
-        }
+        local found = { bar = read_crop(source, "bar", sx, sy, is_bar),
+                        match = read_crop(source, "match", sx, sy, is_match) }
+        for name, points in pairs(SIG) do
+            local test = name == "friends" and sliding_in or function(rgb) return matches(rgb, points) end
+            found[name] = read_crop(source, name, sx, sy, test)
+        end
+        found.joining = found.bar and read_crop(source, "bar", sx, sy, is_joining)
         for name, hit in pairs(found) do
             if hit then
                 if not seen[name] then log(name .. " on") end
-                seen[name] = HOLD_FRAMES
+                seen[name] = HOLD[name] or HOLD_FRAMES
             elseif seen[name] then
                 seen[name] = seen[name] - 1
                 if seen[name] <= 0 then seen[name] = nil; log(name .. " off") end
             end
         end
-        queue_now = found.bar or found.panel
+        -- The mute waits for three frames in a row, so a single odd frame cannot cut the
+        -- sound. The audio is held back far longer than that.
+        local queued = false
+        for _, name in ipairs(MUTE) do queued = queued or found[name] end
+        queue_frames = queued and queue_frames + 1 or 0
+        queue_now = queue_frames >= 3
         if found.bar and not color_logged then
             color_logged = true
             read_crop(source, "bar", sx, sy, function(rgb) log(string.format("bar colour %d %d %d", rgb(600, 6))) end)
@@ -302,7 +358,7 @@ mask_source.video_render = function()
     local w, h = canvas()
     local effect = obs.obs_get_base_effect(obs.OBS_EFFECT_SOLID)
     for name, rects in pairs(MASKS) do
-        if name == "server" or seen[name] then
+        if name == "server" or seen[name] or (name == "bar" and cfg.outside and not seen.match) then
             for _, rect in ipairs(rects) do draw(rect, effect, w / REF_W, h / REF_H) end
         end
     end
@@ -311,15 +367,15 @@ end
 -- Script settings ----------------------------------------------------------------
 
 function script_description()
-    return "Covers the queue bar, ranks, your name banner, server ID and scoreboard on stream, " ..
-           "and mutes game sound while you queue.\nAdd the \"NoSnipe Mask\" source at the top of your game scene."
+    return "Covers the queue bar, ranks, server ID, friends list, loading and end screens on stream, " ..
+           "and mutes game sound when a match is found.\nAdd the \"NoSnipe Mask\" source at the top of your game scene."
 end
 
 function script_properties()
     local props = obs.obs_properties_create()
     local video = obs.obs_properties_add_list(props, "video", "Game capture",
         obs.OBS_COMBO_TYPE_EDITABLE, obs.OBS_COMBO_FORMAT_STRING)
-    local audio = obs.obs_properties_add_list(props, "audio", "Game audio (muted in queue)",
+    local audio = obs.obs_properties_add_list(props, "audio", "Game audio (muted when a match is found)",
         obs.OBS_COMBO_TYPE_EDITABLE, obs.OBS_COMBO_FORMAT_STRING)
     local sources = obs.obs_enum_sources()
     if sources ~= nil then
@@ -331,14 +387,16 @@ function script_properties()
         end
         obs.source_list_release(sources)
     end
+    obs.obs_properties_add_bool(props, "outside", "Cover the top strip outside matches")
     obs.obs_properties_add_int(props, "offset", "Hold game audio back (ms)", 0, 950, 10)
-    obs.obs_properties_add_int(props, "tail", "Stay muted after the queue ends (s)", 0, 15, 1)
+    obs.obs_properties_add_int(props, "tail", "Stay muted after a match is found (s)", 0, 15, 1)
     return props
 end
 
 function script_defaults(settings)
     obs.obs_data_set_default_string(settings, "video", "Game Capture")
     obs.obs_data_set_default_string(settings, "audio", "Game Capture")
+    obs.obs_data_set_default_bool(settings, "outside", true)
     obs.obs_data_set_default_int(settings, "offset", 200)
     obs.obs_data_set_default_int(settings, "tail", 4)
 end
@@ -347,6 +405,7 @@ function script_update(settings)
     unmute()
     cfg.video = obs.obs_data_get_string(settings, "video")
     cfg.audio = obs.obs_data_get_string(settings, "audio")
+    cfg.outside = obs.obs_data_get_bool(settings, "outside")
     cfg.offset = obs.obs_data_get_int(settings, "offset")
     cfg.tail = obs.obs_data_get_int(settings, "tail")
     apply_offset()
