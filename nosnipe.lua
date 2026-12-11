@@ -395,7 +395,10 @@ mask_source.video_render = function()
         for _, rect in ipairs(FULL) do draw(rect, effect, w / REF_W, h / REF_H) end
     end
     for name, rects in pairs(MASKS) do
-        if name == "server" or seen[name] or (name == "bar" and cfg.outside and not seen.match) then
+        -- A queue cannot start inside a match, so the bar cover never shows while the
+        -- score boxes are up, whatever the picture there happens to look like.
+        local in_match = name == "bar" and seen.match
+        if name == "server" or (not in_match and (seen[name] or (name == "bar" and cfg.outside))) then
             for _, rect in ipairs(rects) do draw(rect, effect, w / REF_W, h / REF_H) end
         end
     end
