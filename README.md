@@ -6,6 +6,29 @@
 
 Anti Stream-sniper plugin for Rocket League.
 
+## OBS version (2026)
+
+BakkesMod no longer works online, so `nosnipe.lua` does the job from OBS instead. It covers, on
+stream only, what the game's Stream Safe settings leave visible: the queue bar and searching panel,
+ranks, your name banner, the server ID and the scoreboard. It mutes the game while you queue.
+
+1. In Rocket League, turn on everything under **Settings > Stream Safe**.
+2. In OBS, open **Tools > Scripts**, press **+** and choose `nosnipe.lua`.
+3. In its settings, pick your game capture and the source that carries game sound.
+4. Add the **NoSnipe Mask** source to your game scene, above the game capture.
+
+Give the game its own audio source (Game Capture with "Capture Audio", or Application Audio
+Capture), or the mute will silence your whole desktop on stream.
+
+Capture card: pick the card (Video Capture Device) as both the game capture and the game audio.
+The mute then silences everything the card carries, so plug your mic into the streaming PC if you
+want to be heard while queued.
+
+Limits: the game capture must fill a 16:9 canvas at the default interface scale. Not yet checked:
+end-of-match screens, a public match, the friends and party panel.
+
+The sections below describe the old BakkesMod plugin.
+
 
 
 ## Authors
