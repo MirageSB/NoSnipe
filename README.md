@@ -11,9 +11,10 @@ Anti Stream-sniper plugin for Rocket League.
 BakkesMod no longer works online, so `nosnipe.lua` does the job from OBS instead. It covers, on
 stream only, what the game's Stream Safe settings leave visible: the playlist and search screens
 (covered whole, so viewers cannot tell when you queue), the queue bar, the server ID, the friends
-list, loading screens, the winner screen and the final scoreboard. Snipers need to queue when you
-do, so the top strip stays covered outside matches: the queue bar appearing changes nothing viewers
-can see. The game is muted only when a match is found. Your own name is left showing.
+list, loading screens, the ready list and everything after a match. The top strip is covered only
+while the queue bar shows; to cover it all the time outside matches, so viewers cannot see a search
+start, tick that option in the script's settings. The game is muted only when a match is found.
+Your own name is left showing.
 
 1. In Rocket League, turn on everything under **Settings > Stream Safe**.
 2. In OBS, open **Tools > Scripts**, press **+** and choose `nosnipe.lua`.

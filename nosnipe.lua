@@ -74,7 +74,7 @@ local MASKS = {
 
 -- Only a found match mutes the game: "Joining" on the search panel or in the top bar.
 -- Searching sounds like any other time, so silence never says that a queue is running.
-local MUTE = { "wait", "joining" }
+local MUTE = { "joining" }
 
 -- The part of the picture each check has to read.
 local CROPS = { bar = { 390, 0, 1920, 80 } }
@@ -87,9 +87,10 @@ for name, points in pairs(SIG) do
     CROPS[name] = { x0, y0, x1, y1 }
 end
 
-local cfg = { video = "Game Capture", audio = "Game Capture", offset = 200, tail = 4, outside = true }
+local cfg = { video = "Game Capture", audio = "Game Capture", offset = 200, tail = 4, outside = false }
 CROPS.friends[3] = CROPS.friends[3] + 300
 CROPS.match = { 1040, 0, 1520, 120 }
+CROPS.icon = { 1370, 390, 1460, 470 } -- the bars beside the search panel's wording
 local targets, last_frame = {}, -1
 local seen = {}          -- mask name -> frames left to keep it up
 local HOLD_FRAMES = 12
@@ -97,6 +98,17 @@ local HOLD_FRAMES = 12
 local HOLD = { friends = 4, match = 60 }
 local queue_now, queue_seen_at = false, 0
 local queue_frames = 0
+-- Set from the winner screen until the game moves on, so the XP, reward and
+-- scoreboard screens in between are covered too. The limit stops it sticking.
+local post_match_until = nil
+local POST_MATCH_LIMIT = 180
+-- After loading into a queued match the game lists who is ready, with names and the server
+-- ID, down the right side. That strip stays covered until the match clock shows.
+-- The limit lifts it where no clock ever comes, as in freeplay.
+local ready_until = nil
+local joined_at = nil -- when "Joining" was last on screen; menus load without it
+local READY_LIMIT = 20
+local READY = { { 1800, 120, 760, 1100 } }
 local muted_by_us, was_muted = false, false
 local offset_source, offset_before = nil, 0
 local color_logged = false
@@ -211,18 +223,22 @@ local function is_match(rgb)
     return hits >= 7
 end
 
--- The bars beside the top bar's wording are blue while searching and amber while joining.
-local function is_joining(rgb)
-    local amber, total = 0, 0
-    for y = 24, 40, 3 do
-        for x = 1318, 1362, 3 do
+-- The bars beside "Searching" are blue and turn amber at "Joining", both in the top
+-- bar and on the search panel. The panel's "While you wait" shows in both states.
+local function amber(rgb, x0, y0, x1, y1)
+    local hits, total = 0, 0
+    for y = y0, y1, 3 do
+        for x = x0, x1, 3 do
             local r, g, b = rgb(x, y)
             total = total + 1
-            if r > 180 and g > 110 and b < 110 and r - b > 110 then amber = amber + 1 end
+            if r > 180 and g > 110 and b < 110 and r - b > 110 then hits = hits + 1 end
         end
     end
-    return amber >= total * 0.3
+    return hits >= total * 0.3
 end
+
+local function is_joining(rgb) return amber(rgb, 1318, 24, 1362, 40) end
+local function is_panel_joining(rgb) return amber(rgb, 1385, 400, 1440, 458) end
 
 local function analyse()
     local source = lib.obs_get_source_by_name(cfg.video)
@@ -236,7 +252,22 @@ local function analyse()
             local test = name == "friends" and sliding_in or function(rgb) return matches(rgb, points) end
             found[name] = read_crop(source, name, sx, sy, test)
         end
-        found.joining = found.bar and read_crop(source, "bar", sx, sy, is_joining)
+        found.joining = (found.bar and read_crop(source, "bar", sx, sy, is_joining))
+            or (found.wait and read_crop(source, "icon", sx, sy, is_panel_joining)) or false
+        if found.winner or found.endmenu then
+            if not post_match_until then log("post match on") end
+            post_match_until = os.clock() + POST_MATCH_LIMIT
+        elseif post_match_until and (found.match or found.loading or found.ranks
+                or os.clock() > post_match_until) then
+            post_match_until = nil
+            log("post match off")
+        end
+        if found.joining then joined_at = os.clock() end
+        if found.loading and joined_at and os.clock() - joined_at < 30 then
+            ready_until = os.clock() + READY_LIMIT
+        elseif ready_until and (found.match or os.clock() > ready_until) then
+            ready_until, joined_at = nil, nil
+        end
         for name, hit in pairs(found) do
             if hit then
                 if not seen[name] then log(name .. " on") end
@@ -357,6 +388,12 @@ mask_source.video_render = function()
     end
     local w, h = canvas()
     local effect = obs.obs_get_base_effect(obs.OBS_EFFECT_SOLID)
+    if ready_until then
+        for _, rect in ipairs(READY) do draw(rect, effect, w / REF_W, h / REF_H) end
+    end
+    if post_match_until then
+        for _, rect in ipairs(FULL) do draw(rect, effect, w / REF_W, h / REF_H) end
+    end
     for name, rects in pairs(MASKS) do
         if name == "server" or seen[name] or (name == "bar" and cfg.outside and not seen.match) then
             for _, rect in ipairs(rects) do draw(rect, effect, w / REF_W, h / REF_H) end
@@ -396,7 +433,7 @@ end
 function script_defaults(settings)
     obs.obs_data_set_default_string(settings, "video", "Game Capture")
     obs.obs_data_set_default_string(settings, "audio", "Game Capture")
-    obs.obs_data_set_default_bool(settings, "outside", true)
+    obs.obs_data_set_default_bool(settings, "outside", false)
     obs.obs_data_set_default_int(settings, "offset", 200)
     obs.obs_data_set_default_int(settings, "tail", 4)
 end
